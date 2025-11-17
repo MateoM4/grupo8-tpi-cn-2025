@@ -43,12 +43,13 @@ potenciaCalefaccion = potenciaCalefaccionUnitaria * superficiePiso // [W]
 precioEnergiaCalefaccion = 0.0000139 // [dólares/Wh]
 
 // CALCULO DEL COSTO DE LA ENERGIA DE CALEFACCION
-//poderCalorificoGas = 10.8 //[kWh/m3]
-//precioM3Gas = 180 // [$/m3]
-//precio_energia_Gas_Pesos_kWh = precioM3Gas / poderCalorificoGas / 0.8 // Considerando un rendimiento termico de 0.8
-//precioDolar_Pesos = 1500 
+poderCalorificoGas = 10.8 //[kWh/m3]
+precioM3Gas = 180 // [$/m3]
+precio_energia_Gas_Pesos_kWh = precioM3Gas / poderCalorificoGas / 0.8 // Considerando un rendimiento termico de 0.8
+precioDolar_Pesos = 1500  //precioDolar_Pesos = 1500 
 //precio_energia_Gas_USD_kWh = precio_energia_Gas_Pesos_kWh / precioDolar_Pesos
-//precio_energia_Gas_USD_Wh = precio_energia_Gas_USD_kWh / 1000
+precio_energia_Gas_USD_kWh = precio_energia_Gas_Pesos_kWh / precioDolar_Pesos
+precio_energia_Gas_USD_Wh = precio_energia_Gas_USD_kWh / 1000 //precio_energia_Gas_USD_Wh = precio_energia_Gas_USD_kWh / 1000
 
 potenciaRefrigeracionUnitaria = 3 // Potencia de refrigeración por metro cuadrado de superficie construida [W/m2]
 potenciaRefrigeracion = potenciaRefrigeracionUnitaria * superficiePiso // [W]
@@ -146,6 +147,23 @@ function costoClimatizacion = funcion_costo_climatizacion(X, graficar)
     // Al finalizar el METOD0 de Euler se debe tener un Vector FILA 'T'
     // con las temperaturas para cada tiempo en SEGUNDOS que se guarda en 
     // el vector 't'
+    // Obtenemos el tiempo y la temperatura del paso anterior
+        t_anterior = t(i);
+        T_anterior = T(i);
+        
+        // Calculamos la derivada (el cambio de temperatura) en ese punto
+        // Usamos la función 'f' que ya está definida 
+        dT = f(t_anterior, T_anterior, hr_ini_cal, hr_cal, hr_ini_ref, hr_ref);
+        
+        // Calculamos la nueva temperatura
+        T_siguiente = T_anterior + dT * Dt;
+        
+        // Calculamos el nuevo tiempo
+        t_siguiente = t_anterior + Dt;
+        
+        // Añadimos los nuevos valores a los vectores
+        T = [T, T_siguiente];
+        t = [t, t_siguiente];
     
     end
     
